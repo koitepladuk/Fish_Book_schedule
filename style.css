@@ -1,0 +1,326 @@
+/* กำหนดตัวแปรสีและค่าพื้นฐานตามที่กำหนด */
+:root {
+    --primary-color: #6DD5FA;
+    --primary-dark: #2980B9;
+    --secondary-color: #2193B0;
+    --bg-light: #E0F7FA;
+    --white: #FFFFFF;
+    
+    /* สีสำหรับการประเมินผล */
+    --eval-excellent: #a8e6cf; /* สีเขียว */
+    --eval-good: #ffd3b6;      /* สีเหลือง */
+    --eval-focus: #ffaaa5;     /* สีส้ม */
+    --eval-divide: #ff8b94;    /* สีแดง */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    min-height: 100vh;
+    color: #333;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    color: var(--white);
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.header .logo {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.header .subtitle {
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+/* Card Styles */
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 25px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(5px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.card h2, .card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* Form Styles */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+input, select {
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px var(--primary-color);
+}
+
+/* Button Styles */
+.button-group {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--white);
+}
+
+.btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.btn-primary { background-color: var(--secondary-color); }
+.btn-success { background-color: #27ae60; }
+.btn-danger { background-color: #e74c3c; }
+
+/* Button Hover Animation */
+.btn:not(:disabled):hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.btn-primary:not(:disabled):hover { background-color: var(--primary-dark); }
+.btn-success:not(:disabled):hover { background-color: #2ecc71; }
+.btn-danger:not(:disabled):hover { background-color: #c0392b; }
+
+/* Result Card Styles */
+.hidden {
+    display: none !important;
+}
+
+.result-content p {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.advice-box {
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.5s ease;
+}
+
+/* Evaluation Background Classes */
+.bg-green { background-color: var(--eval-excellent); color: #1e5631; }
+.bg-yellow { background-color: var(--eval-good); color: #8a6a00; }
+.bg-orange { background-color: var(--eval-focus); color: #a13d2d; }
+.bg-red { background-color: var(--eval-divide); color: #80131b; }
+
+/* Table Styles */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background-color: var(--primary-dark);
+    color: var(--white);
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+    background-color: var(--bg-light);
+}
+
+/* Action button in table */
+.btn-delete {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-delete:hover {
+    background-color: #c0392b;
+    transform: scale(1.1);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 1s ease-in;
+}
+
+.float-effect {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Ocean Background Animations */
+.ocean-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bubble {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    bottom: -50px;
+    animation: rise infinite ease-in;
+}
+
+.bubble-1 { width: 30px; height: 30px; left: 10%; animation-duration: 7s; }
+.bubble-2 { width: 20px; height: 20px; left: 30%; animation-duration: 5s; animation-delay: 1s; }
+.bubble-3 { width: 40px; height: 40px; left: 50%; animation-duration: 8s; animation-delay: 2s; }
+.bubble-4 { width: 15px; height: 15px; left: 70%; animation-duration: 6s; animation-delay: 0.5s; }
+.bubble-5 { width: 35px; height: 35px; left: 90%; animation-duration: 9s; animation-delay: 3s; }
+
+@keyframes rise {
+    0% { bottom: -50px; transform: translateX(0); opacity: 1; }
+    50% { transform: translateX(20px); }
+    100% { bottom: 100vh; transform: translateX(-20px); opacity: 0; }
+}
+
+.fish-bg {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.3;
+    animation: swim linear infinite;
+}
+
+.fish-1 { top: 20%; animation-duration: 25s; animation-delay: 0s; }
+.fish-2 { top: 50%; animation-duration: 20s; animation-delay: 5s; font-size: 4rem; }
+.fish-3 { top: 80%; animation-duration: 30s; animation-delay: 2s; font-size: 5rem; }
+
+@keyframes swim {
+    0% { left: -10%; transform: scaleX(1); }
+    49% { left: 110%; transform: scaleX(1); }
+    50% { left: 110%; transform: scaleX(-1); }
+    99% { left: -10%; transform: scaleX(-1); }
+    100% { left: -10%; transform: scaleX(1); }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .header .logo {
+        font-size: 2rem;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+    
+    th, td {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+}

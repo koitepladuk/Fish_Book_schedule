@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐠 Aqua Study Planner & Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ocean-background">
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+        <div class="bubble bubble-4"></div>
+        <div class="bubble bubble-5"></div>
+        <div class="fish-bg fish-1">🐟</div>
+        <div class="fish-bg fish-2">🐠</div>
+        <div class="fish-bg fish-3">🦈</div>
+    </div>
+
+    <div class="container fade-in">
+        <header class="header float-effect">
+            <h1 class="logo">🐠 Aqua Study Planner & Tracker</h1>
+            <p class="subtitle">Track Your Study Like Swimming Through The Ocean</p>
+        </header>
+
+        <main>
+            <section class="card form-card hover-card">
+                <h2>เพิ่มข้อมูลการอ่าน</h2>
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="subject">ชื่อวิชา</label>
+                        <input type="text" id="subject" placeholder="เช่น Mathematics">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="chapter">จำนวนบท</label>
+                        <input type="number" id="chapter" min="1" placeholder="จำนวนบท (ขั้นต่ำ 1)">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="time">เวลาที่ใช้ (นาที)</label>
+                        <input type="number" id="time" min="1" placeholder="เวลา (ขั้นต่ำ 1 นาที)">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="difficulty">ระดับความยาก</label>
+                        <select id="difficulty">
+                            <option value="ง่าย">ง่าย</option>
+                            <option value="ปานกลาง">ปานกลาง</option>
+                            <option value="ยาก">ยาก</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fish">ปลาแทนวิชา</label>
+                        <select id="fish">
+                            <option value="🐠">🐠 ปลาการ์ตูน</option>
+                            <option value="🐟">🐟 ปลาทอง</option>
+                            <option value="🐡">🐡 ปลาปักเป้า</option>
+                            <option value="🦈">🦈 ปลาฉลาม</option>
+                            <option value="🐬">🐬 ปลาโลมา</option>
+                            <option value="🐋">🐋 ปลาวาฬ</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="calculateStudy()">คำนวณ</button>
+                    <button class="btn btn-success" onclick="saveData()" id="saveBtn" disabled>บันทึกข้อมูล</button>
+                    <button class="btn btn-danger" onclick="resetForm()">ล้างข้อมูลฟอร์ม</button>
+                </div>
+            </section>
+
+            <section class="card result-card hidden" id="resultCard">
+                <h3>ผลการประเมินประสิทธิภาพ</h3>
+                <div class="result-content">
+                    <p>เวลาเฉลี่ย: <span id="avgTimeResult">0.00</span> นาที/บท</p>
+                    <div class="advice-box" id="adviceBox">
+                        <p id="adviceText">ข้อความแนะนำจะแสดงที่นี่</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card history-card">
+                <div class="history-header">
+                    <h2>ประวัติการอ่านทั้งหมด</h2>
+                    <button class="btn btn-danger" onclick="clearAll()">ล้างข้อมูลทั้งหมด</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ปลา</th>
+                                <th>วิชา</th>
+                                <th>บท</th>
+                                <th>เวลา (นาที)</th>
+                                <th>เฉลี่ย (นาที/บท)</th>
+                                <th>ระดับ</th>
+                                <th>วันที่</th>
+                                <th>ลบ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
